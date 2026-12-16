@@ -3378,7 +3378,7 @@
             <span style="font-size:13px;font-weight:400;color:var(--color-text-tertiary);white-space:nowrap;">Add sender details</span>
           </div>
         </div>
-        <button id="continueBtn" disabled onclick="location.href='nium-portal-create-payout-behalf-2.html'" style="background:var(--color-border-primary);color:var(--color-brand-navy-text);border:none;border-radius:8px;padding:8px 16px;font-size:13.5px;font-weight:400;font-family:inherit;cursor:not-allowed;">Continue</button>
+        <button id="continueBtn" disabled onclick="goToStep2()" style="background:var(--color-border-primary);color:var(--color-brand-navy-text);border:none;border-radius:8px;padding:8px 16px;font-size:13.5px;font-weight:400;font-family:inherit;cursor:not-allowed;">Continue</button>
       </div>
 
       <link rel="stylesheet" href="tokens.css">
@@ -3453,6 +3453,19 @@
 </div>
 
 <script>
+function goToStep2() {
+  var selected = [];
+  document.querySelectorAll('#beneTableBody .cp-check:checked').forEach(function(cb) {
+    var cells = cb.closest('tr').querySelectorAll('td');
+    selected.push({
+      name: cells[1].textContent.trim(),
+      method: cells[3].textContent.trim(),
+      currency: cells[4].textContent.trim()
+    });
+  });
+  try { localStorage.setItem('nium_selected_benes', JSON.stringify(selected)); localStorage.setItem('nium_payout_sender_mode', 'each'); } catch(e) {}
+  location.href = 'nium-portal-create-payout-behalf-2.html';
+}
 function toggleRow(row) {
   var cb = row.querySelector('.cp-check');
   cb.checked = !cb.checked;
